@@ -35,9 +35,6 @@ export class SiyuanMcpServer {
         this.server = new McpServer({
             name: options?.name || "siyuan-mcp-server",
             version: options?.version || "1.2.3",
-            capabilities: {
-                tools: {},
-            },
         });
 
         this.transport = new StdioServerTransport();
@@ -136,16 +133,8 @@ export default SiyuanMcpServer;
 // 如果作为脚本运行，则启动服务器
 if (import.meta.url === `file://${process.argv[1]}`) {
     const server = new SiyuanMcpServer();
-
-    console.log('🚀 启动思源笔记 MCP 服务器...');
-    console.log('📝 服务器名称: siyuan-mcp-server');
-    console.log('🔢 版本: 1.2.5');
-    console.log('🔗 传输协议: stdio');
-    console.log('🛠️  服务器已就绪，可提供思源笔记相关工具');
-
     server.start().catch((error) => {
         console.error('❌ 服务器启动失败:', error);
-        // 不再强制退出，让服务器尝试继续运行
         console.log('🟡 服务器将在限制模式下继续运行...');
     });
 }

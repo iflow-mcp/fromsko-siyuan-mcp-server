@@ -24,9 +24,6 @@ import { registerQueryTool } from './tools/queries.js';
 const server = new McpServer({
     name: "siyuan-mcp-server",
     version: "1.0.0",
-    capabilities: {
-        tools: {},
-    },
 });
 
 // 创建传输层实例
